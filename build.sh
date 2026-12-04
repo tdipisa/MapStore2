@@ -15,7 +15,7 @@
 # use `printing-bundle` to build also the zip bundle
 #
 # Example
-# $ ./build.sh v2024.02.02 binary
+# $ ./build.sh 3.1.0 binary
 
 set -u
 set -e
@@ -48,18 +48,18 @@ echo "Building final WAR package"
 date
 if [ $# -eq 0 ]
   then
-    cd java
+    cd backend
     mvn clean install
     cd ..
     mvn clean install
   elif [ $# -eq 1 ]
     then
-        cd java
+        cd backend
         mvn clean install
         cd ..
         mvn clean install -Dmapstore2.version="$1"
     else
-        cd java
+        cd backend
         mvn clean install -Dmapstore2.version="$1" -P"$2"
         cd ..
         mvn clean install -Dmapstore2.version="$1" -P"$2"
