@@ -49,7 +49,6 @@ jobs:
         echo
         echo "Restoring snapshot version tp $SNAPSHOT_VERSION"
         mvn versions:set -DnewVersion=$SNAPSHOT_VERSION -DprocessAllModules -DgenerateBackupPoms=false -Pprinting,binary,printingbundle
-        mvn versions:set-property -f project/standard/templates/pom.xml -Dproperty=mapstore.version -DnewVersion=$SNAPSHOT_VERSION -DgenerateBackupPoms=false -DautoVersionSubmodules=true -Pprinting
         # package.json shares the version of the Maven modules
         npm version $SNAPSHOT_VERSION --git-tag-version=false --allow-same-version
         echo "Committing changes"
