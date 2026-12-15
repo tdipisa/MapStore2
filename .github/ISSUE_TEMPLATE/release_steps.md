@@ -10,23 +10,23 @@ assignees: ''
 
 These steps have to be followed always when preparing a new release.
 
-- [x] Create an issue with this checklist in the release milestone, named "Release MAJOR.MINOR.PATCH" (e.g. "Release 3.1.0").
-- [ ] Create the milestone if it doesn't exist. (Name MAJOR.MINOR.PATCH, e.g. `3.1.0`).
+- [x] Create an issue with this checklist in the release milestone, named "Release MAJOR.MINOR.PATCH" (e.g. "Release 2.10.0").
+- [ ] Create the milestone if it doesn't exist. (Name MAJOR.MINOR.PATCH, e.g. `2.10.0`).
 - [ ] Verify if it is needed to release a new version of `mapfish-print`, and do it if necessary accordingly with [release calendar](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Release-Calendars). GeoStore and `http_proxy` are part of MapStore (`backend/`) and are released with it.
   - [ ] for `mapfish-print` check if [here](https://repo.osgeo.org/repository/release/org/mapfish/print/print-lib/) is present the version specified. Release procedure is specified in the [README.md](https://github.com/mapfish/mapfish-print-v2) file of the project.
 
 ## New stable branch creation
 
-**Only** if you need to create a new stable major release (MAJOR.MINOR.0, e.g. `3.1.0`), you need to create a branch for it. The branch is named after the version on `master` (`3.1.0-SNAPSHOT` → `3.1.x`). If the release must change the first number (e.g. `4.0.0`), set that version by hand on `master` first (Maven modules and `package.json`). Check the following:
+**Only** if you need to create a new stable major release (MAJOR.MINOR.0, e.g. `2.10.0`), you need to create a branch for it. The branch is named after the version on `master` (`2.10.0-SNAPSHOT` → `2.10.x`). If the release must change the first number (e.g. `3.0.0`), set that version by hand on `master` first (Maven modules and `package.json`). Check the following:
 
 - [ ] Run the [`Cut Release Branch`](https://github.com/geosolutions-it/MapStore2/actions/workflows/cut_major_branch.yml) workflow on github.
   With the following Parameters:
   - [ ] Use workflow from branch `master`
-  - [ ] MapStore branch name to use: leave it empty, or `MAJOR.MINOR.x` (e.g. `3.1.x`); the workflow checks it matches the version on `master`
+  - [ ] MapStore branch name to use: leave it empty, or `MAJOR.MINOR.x` (e.g. `2.10.x`); the workflow checks it matches the version on `master`
   - [ ] use the default value for the other parameters
 - [ ] Wait for the process to complete. At the end:
   - A Pull request will be created to the master
-  - A new branch named `MAJOR.MINOR.x` (e.g. `3.1.x`)
+  - A new branch named `MAJOR.MINOR.x` (e.g. `2.10.x`)
 - [ ] Merge the incoming PR created by the workflow
 - [ ] Create on [ReadTheDocs](https://app.readthedocs.org/projects/mapstore/) project the version build for `MAJOR.MINOR.x` (click on "Versions" and activate the version of the branch)
 - [ ] Run the [`Cut Release Branch`](https://github.com/geosolutions-it/MapStoreExtension/actions/workflows/cut_release_branch.yml) workflow on MapStoreExtension project, indicating:
@@ -61,11 +61,11 @@ These steps have to be followed always when preparing a new release.
 
 - [ ] Run [`Prepare Release`](https://github.com/geosolutions-it/MapStore2/actions/workflows/pre_release.yml) workflow on github actions with the following parameters:
   - Use workflow from `branch` **MAJOR.MINOR.x** (the release branch)
-  - Version to release **MAJOR.MINOR.PATCH** (the effective number of the release, e.g. `3.1.0`): it is also the version of the Maven modules and `package.json`
-  - MapStore version for changelog generation (the effective number of the previous release, e.g. `3.0.2`; `2026.03.01` for the first release after the 2026.03.xx series)
+  - Version to release **MAJOR.MINOR.PATCH** (the effective number of the release, e.g. `2.10.0`): it is also the version of the Maven modules and `package.json`
+  - MapStore version for changelog generation (the effective number of the previous release, e.g. `2.9.2`; `2026.03.01` for the first release after the 2026.03.xx series)
   - use the default value for the other parameters
 - [ ] Wait for the process to complete. At the end:
-  - a new commit will be added to the release branch tagged as `vMAJOR.MINOR.PATCH` (e.g. `v3.1.0`). This commit will contain the changelog and the updated version of the Maven modules and `package.json`.
+  - a new commit will be added to the release branch tagged as `vMAJOR.MINOR.PATCH` (e.g. `v2.10.0`). This commit will contain the changelog and the updated version of the Maven modules and `package.json`.
   - a pull request will be created on master with the changelog updates
 - [ ] Merge the incoming PR created by the workflow for updating changelog on Master
 - [ ] Run [`Submodules Update`](https://github.com/geosolutions-it/MapStoreExtension/actions/workflows/submodules_update.yml) on MapStoreExtension:
@@ -77,11 +77,11 @@ These steps have to be followed always when preparing a new release.
   - [ ] if so prepare a PR to be merged
   - [ ] merge the PR and move on with the steps otherwise stop here
 - [ ] Launch [MapStore2-Stable-Build](http://build.geosolutionsgroup.com/view/MapStore/job/MapStore/view/MapStore%20QA/job/MapStore2-Stable-Build/)
-      - `branch`: `vMAJOR.MINOR.PATCH` (the version tag name, e.g. v3.1.0)
+      - `branch`: `vMAJOR.MINOR.PATCH` (the version tag name, e.g. v2.10.0)
       - `version`: `${branch}-stable` ( version to pass to the build )
       - `TAG_NAME`: `${branch}-stable` (tag to assign to the docker hub image)
 - [ ] After "MapStore2-Stable-Build" finished, Launch [MapStore2-Stable-Deploy](http://build.geosolutionsgroup.com/view/MapStore/job/MapStore/view/MapStore%20Stable/job/MapStore2-Stable-Deploy/) to install the latest stable version on official demo.
-      - `branch`: `vMAJOR.MINOR.PATCH` (the version tag name, e.g. v3.1.0)
+      - `branch`: `vMAJOR.MINOR.PATCH` (the version tag name, e.g. v2.10.0)
       - `TAG_NAME`: `${branch}-stable` (tag of the docker hub image, previously build)
 - [ ] Test the change has been applied, login on <https://mapstore.geosolutionsgroup.com> and verify that the layers from `gs-stable` are visible without errors (typically authentication errors that was caused by the wrong auth-key).
 
@@ -100,9 +100,9 @@ These steps have to be followed always when preparing a new release.
 - [ ] Run [`Create Release`](https://github.com/geosolutions-it/MapStore2/actions/workflows/create_release.yml) workflow on github actions with the following parameters:
   - Use workflow from `branch` **MAJOR.MINOR.x** (the release branch)
   - Version to release **MAJOR.MINOR.PATCH** (version **without** the `v` prefix)
-  - Previous Version of the release (the effective number of the previous release, without the `v` prefix, e.g. `3.0.2`; `2026.03.01` for the first release after the 2026.03.xx series) for correct full changelog link generation
+  - Previous Version of the release (the effective number of the previous release, without the `v` prefix, e.g. `2.9.2`; `2026.03.01` for the first release after the 2026.03.xx series) for correct full changelog link generation
 - [ ] Launch [MapStore2-Stable-Releaser](http://build.geosolutionsgroup.com/view/MapStore/job/MapStore/view/MapStore%20Stable/job/MapStore2-Stable-Releaser/) Jenkins job with
-  - **branch**: **vMAJOR.MINOR.PATCH** (the version tag name, e.g. v3.1.0)
+  - **branch**: **vMAJOR.MINOR.PATCH** (the version tag name, e.g. v2.10.0)
   - **ms2Version**: **MAJOR.MINOR.PATCH** (version **without** the `v` prefix)
 - [ ] Wait for the end of the 2 processes
 
@@ -122,7 +122,7 @@ When the processes are finished, the release is ready to be published on github 
 
 - [ ] Run the [`Post Release`](https://github.com/geosolutions-it/MapStore2/actions/workflows/post_release.yml) workflow on github with the following parameters:
   - Use workflow from branch `MAJOR.MINOR.x` (the release branch)
-  - Version of the Maven modules and `package.json` to restore: the next patch of the released version, with `-SNAPSHOT` (e.g. `3.1.1-SNAPSHOT` after releasing `3.1.0`)
+  - Version of the Maven modules and `package.json` to restore: the next patch of the released version, with `-SNAPSHOT` (e.g. `2.10.1-SNAPSHOT` after releasing `2.10.0`)
 - [ ] If needed, use the action [`Update dependencies versions`](https://github.com/geosolutions-it/MapStore2/actions/workflows/update_dependencies_versions.yml) to restore the `-SNAPSHOT` version of mapfish-print, setting:
   - [ ] the branch to `MAJOR.MINOR.x`
   - [ ] the mapfish-print version according to the [MapStore release calendar](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Release-Calendars).

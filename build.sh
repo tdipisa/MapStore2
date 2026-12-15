@@ -15,7 +15,7 @@
 # use `printing-bundle` to build also the zip bundle
 #
 # Example
-# $ ./build.sh 3.1.0 binary
+# $ ./build.sh 2.10.0 binary
 
 set -u
 set -e

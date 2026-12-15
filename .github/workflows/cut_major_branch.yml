@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       release-branch:
-        description: MapStore branch name to use (MAJOR.MINOR.x, e.g. 3.1.x). Leave empty to take it from the version of the main branch
+        description: MapStore branch name to use (MAJOR.MINOR.x, e.g. 2.10.x). Leave empty to take it from the version of the main branch
         required: false
       main-branch:
         description: main branch
@@ -49,7 +49,7 @@ jobs:
           # Optional
           git config user.name $BOT_DISPLAY_NAME
           git config user.email $BOT_EMAIL
-          # the stable branch is named after the version of the main branch: 3.1.0-SNAPSHOT -> 3.1.x
+          # the stable branch is named after the version of the main branch: 2.10.0-SNAPSHOT -> 2.10.x
           OLD_JAVA_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
           BASE_VERSION="${OLD_JAVA_VERSION%-SNAPSHOT}"
           IFS=. read -r MAJOR MINOR PATCH <<< "$BASE_VERSION"

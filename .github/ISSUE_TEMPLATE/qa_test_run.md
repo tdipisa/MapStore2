@@ -14,7 +14,7 @@ Steps listed below must be followed for a complete functional test procedure in 
 <!-- A list of steps for the QA functional test run -->
 - [ ] Ensure all test scenarios [here](https://studio.cucumber.io/projects/292756/test-runs) in Cucumber are properly updated 
 - [ ] Create a new test run [here](https://studio.cucumber.io/projects/292756/test-runs) containing the needed/expected test scenarios  
-- [ ] Ensure the MS stable branch MAJOR.MINOR.x (e.g. 3.1.x) is properly updated and all lib dependencies are the [expected ones](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Release-Calendars) for the release (if a new version of a backend dependecy is expected, the related stable branch should be used for the MS QA branch) 
+- [ ] Ensure the MS stable branch MAJOR.MINOR.x (e.g. 2.10.x) is properly updated and all lib dependencies are the [expected ones](https://github.com/geosolutions-it/MapStore2/wiki/MapStore-Release-Calendars) for the release (if a new version of a backend dependecy is expected, the related stable branch should be used for the MS QA branch) 
 - [ ] Ensure the [MS QA instance](https://qa-mapstore.geosolutionsgroup.com/mapstore/#/) has been properly deployed by Jenkins
 - [ ] Ensure the corresponding stable branch MAJOR.MINOR.x for [MapStore Extension](https://github.com/geosolutions-it/MapStoreExtension) has been created and the related artifact generated from the corresponding [GHA](https://github.com/geosolutions-it/MapStoreExtension/actions)
 - [ ] Execute Cucumber the test run in QA:

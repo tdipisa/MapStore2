@@ -7,10 +7,10 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version to release, also used for the Maven modules, package.json and the tag (format: `MAJOR.MINOR.PATCH`, e.g. `3.1.0`)'
+        description: 'Version to release, also used for the Maven modules, package.json and the tag (format: `MAJOR.MINOR.PATCH`, e.g. `2.10.0`)'
         required: true
       previous-ms-version:
-        description: 'previous MapStore version for changelog generation (e.g. `3.0.2`; `2026.03.01` for the first release after the 2026.03.xx series)'
+        description: 'previous MapStore version for changelog generation (e.g. `2.9.2`; `2026.03.01` for the first release after the 2026.03.xx series)'
         required: true
       main-branch:
         description: 'main branch name'
@@ -54,7 +54,7 @@ jobs:
       run: |
         # the release is named after the version of the Maven modules and package.json
         if ! [[ "$NEW_MS_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "Version to release must be MAJOR.MINOR.PATCH (e.g. 3.1.0), without the v prefix: $NEW_MS_VERSION"
+            echo "Version to release must be MAJOR.MINOR.PATCH (e.g. 2.10.0), without the v prefix: $NEW_MS_VERSION"
             exit 1
         fi
         JAVA_MODULES_NEW_VERSION=$NEW_MS_VERSION

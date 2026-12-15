@@ -20,15 +20,15 @@ This is a list of things to check if you want to update from a previous version 
 - Optionally check also accessory files like `.eslinrc`, if you want to keep aligned with lint standards.
 - Follow the instructions below, in order, from your version to the one you want to update to.
 
-## Migration from 2026.03.01 to 3.0.0
+## Migration from 2026.03.01 to 2.9.0
 
 ### GeoStore and the HTTP proxy are part of MapStore
 
 GeoStore and the HTTP proxy, formerly in the [geostore](https://github.com/geosolutions-it/geostore) and [http-proxy](https://github.com/geosolutions-it/http-proxy) repositories, are now part of the MapStore repository, and are built, versioned and released with it. Their former repositories keep their history and the maintenance branches of the earlier releases.
 
 - The `java` directory is now `backend`. It contains MapStore's modules (`services`, `web`, `printing`) and also `geostore` and `proxy`.
-- All the Maven modules and `package.json` share one version, starting from `3.0.0-SNAPSHOT` (`3.0.0` at release, then `3.1.0` for the next release cut from `master`, `3.1.1` for a fix release on a stable branch).
-- Releases are named after this version: this release is `3.0.0`, tagged `v3.0.0`, and its stable branch is `3.0.x`. The former naming (`vYYYY.XX.mm` releases, `YYYY.XX.xx` branches) ends with the 2026.03.xx series. See [How to release](release.md#naming-conventions).
+- All the Maven modules and `package.json` share one version, starting from `2.9.0-SNAPSHOT` (`2.9.0` at release, then `2.10.0` for the next release cut from `master`, `2.10.1` for a fix release on a stable branch).
+- Releases are named after this version: this release is `2.9.0`, tagged `v2.9.0`, and its stable branch is `2.9.x`. The former naming (`vYYYY.XX.mm` releases, `YYYY.XX.xx` branches) ends with the 2026.03.xx series. See [How to release](release.md#naming-conventions).
 - Dependency versions are managed in one place, the root `pom.xml`, for MapStore, GeoStore and the proxy alike. Where they used different versions of the same library, the newest is now used everywhere: `commons-io` 2.22.0, `commons-codec` 1.23.0, Log4j 2.26.1, `jackson-annotations` 2.22.
 - Maven coordinates that changed:
 
@@ -36,7 +36,7 @@ GeoStore and the HTTP proxy, formerly in the [geostore](https://github.com/geoso
 |---|---|
 | `proxy:http_proxy` | `it.geosolutions.proxy:http_proxy` |
 | `it.geosolutions.mapstore:mapstore-java` | `it.geosolutions.mapstore:mapstore-backend` |
-| `it.geosolutions.geostore:geostore-webapp:2.x` | `it.geosolutions.geostore:geostore-webapp:3.0.0-SNAPSHOT` (same version as MapStore) |
+| `it.geosolutions.geostore:geostore-webapp:2.x` | `it.geosolutions.geostore:geostore-webapp:2.9.0-SNAPSHOT` (same version as MapStore) |
 
 - Projects overlay `mapstore-webapp` only and receive its libraries as Maven dependencies: see [Update a MapStore project](#update-a-mapstore-project).
 - The PostgreSQL driver is declared by `mapstore-webapp`. It used to come with the published `geostore-webapp`; the WAR contains it as before.
@@ -54,7 +54,7 @@ A project no longer overlays `geostore-webapp` and `http_proxy`. It overlays `ma
 -        <mapstore-services.version>1.13.1</mapstore-services.version>
 -        <geostore-webapp.version>2.7.1</geostore-webapp.version>
 -        <http_proxy.version>1.7.1</http_proxy.version>
-+        <mapstore.version>3.0.0-SNAPSHOT</mapstore.version>
++        <mapstore.version>2.9.0-SNAPSHOT</mapstore.version>
 ```
 
 **1.2** Remove the properties that only held the version of a library managed by MapStore. In a project created from the template they are:
