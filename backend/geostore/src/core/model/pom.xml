@@ -69,16 +69,6 @@
 
 
         <!-- CGLIB -->
-        <dependency>
-            <groupId>asm</groupId>
-            <artifactId>asm</artifactId>
-            <scope>provided</scope> <!-- the dao module should import them for runtime -->
-        </dependency>
-        <dependency>
-            <groupId>cglib</groupId>
-            <artifactId>cglib-nodep</artifactId>
-            <scope>provided</scope> <!-- the dao module should import them for runtime -->
-        </dependency>
 
         <!-- Apache Commons -->
         <dependency>

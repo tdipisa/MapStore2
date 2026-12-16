@@ -40,6 +40,16 @@ GeoStore and the HTTP proxy, formerly in the [geostore](https://github.com/geoso
 
 - Projects overlay `mapstore-webapp` only and receive its libraries as Maven dependencies: see [Update a MapStore project](#update-a-mapstore-project).
 - The PostgreSQL driver is declared by `mapstore-webapp`. It used to come with the published `geostore-webapp`; the WAR contains it as before.
+- Libraries that no module uses are no longer in the WAR: `json-lib`, `javassist`, `jsr250-api`, `cglib-nodep`, the legacy `asm:asm` 2.2.3 and `gson` (now only used by GeoStore's tests). A project whose code uses one of them must declare it in its own pom, with a version, since MapStore no longer manages it. For example, for `json-lib`:
+
+```xml
+<dependency>
+    <groupId>net.sf.json-lib</groupId>
+    <artifactId>json-lib</artifactId>
+    <version>2.4.2-geoserver</version>
+</dependency>
+```
+
 - GeoStore and the HTTP proxy keep their GPL-3.0 license, while the rest of MapStore is BSD-2-Clause: see the `LICENSE` files in `backend/geostore` and `backend/proxy`.
 
 #### Update a MapStore project

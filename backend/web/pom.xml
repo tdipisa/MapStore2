@@ -50,13 +50,6 @@
             <version>${project.version}</version>
             <type>pom</type>
             <scope>runtime</scope>
-            <exclusions>
-                <!-- legacy asm:asm, same packages as org.ow2.asm:asm 9.x -->
-                <exclusion>
-                    <groupId>asm</groupId>
-                    <artifactId>asm</artifactId>
-                </exclusion>
-            </exclusions>
         </dependency>
         <dependency>
             <groupId>it.geosolutions.proxy</groupId>
