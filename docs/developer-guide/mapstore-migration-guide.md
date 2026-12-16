@@ -31,6 +31,7 @@ GeoStore and the HTTP proxy, formerly in the [geostore](https://github.com/geoso
 - Releases are named after this version: this release is `2.9.0`, tagged `v2.9.0`, and its stable branch is `2.9.x`. The former naming (`vYYYY.XX.mm` releases, `YYYY.XX.xx` branches) ends with the 2026.03.xx series. See [How to release](release.md#naming-conventions).
 - Dependency versions are managed in one place, the root `pom.xml`, for MapStore, GeoStore and the proxy alike. Where they used different versions of the same library, the newest is now used everywhere: `commons-io` 2.22.0, `commons-codec` 1.23.0, Log4j 2.26.1, `jackson-annotations` 2.22.
 - `commons-logging` is 1.3.5, the version Spring 7 requires (it was 1.2): it sends the logs of Spring and of the other libraries that use it to Log4j 2 directly.
+- SLF4J is 2.0.17 everywhere (MapStore and GeoStore used 1.7.25), with the `log4j-slf4j2-impl` binding instead of `log4j-slf4j-impl`. A project that declares an SLF4J 1 binding (`log4j-slf4j-impl`, `slf4j-log4j12`, `slf4j-reload4j`, Logback 1.2) must remove it or replace it with an SLF4J 2 one: SLF4J 2 ignores the SLF4J 1 bindings and would log nothing through them.
 - Maven coordinates that changed:
 
 | Before | After |
@@ -102,7 +103,7 @@ Keep `tomcat.port`, `tomcat.version`, `backend.debug.args`, `cargo.version`, `ma
     </dependencyManagement>
 ```
 
-If your project manages libraries of its own there, keep those entries after the import and remove only the ones MapStore already manages (Jackson, Guava, `jsr305`, Spring, Log4j, ...). Entries added in the past only to settle duplicates between the overlays, such as a pinned `slf4j-api`, are not needed anymore: remove them together with the dependencies that went with them (for instance `log4j-slf4j2-impl` in a module of the project), so that the WAR has MapStore's libraries and one SLF4J binding. Keep an entry only when the project needs a different version.
+If your project manages libraries of its own there, keep those entries after the import and remove only the ones MapStore already manages (Jackson, Guava, `jsr305`, Spring, Log4j, ...). Entries added in the past only to settle duplicates between the overlays, such as a pinned `slf4j-api`, are not needed anymore: remove them together with the dependencies that went with them (for instance an SLF4J 1 binding such as `log4j-slf4j-impl` in a module of the project), so that the WAR has MapStore's libraries and one SLF4J binding, `log4j-slf4j2-impl`. Keep an entry only when the project needs a different version.
 
 **1.4** Add the repository where MapStore's root `pom.xml` is published, if the file does not have it:
 
