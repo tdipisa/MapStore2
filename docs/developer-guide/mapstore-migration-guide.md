@@ -30,6 +30,7 @@ GeoStore and the HTTP proxy, formerly in the [geostore](https://github.com/geoso
 - All the Maven modules and `package.json` share one version, starting from `2.9.0-SNAPSHOT` (`2.9.0` at release, then `2.10.0` for the next release cut from `master`, `2.10.1` for a fix release on a stable branch).
 - Releases are named after this version: this release is `2.9.0`, tagged `v2.9.0`, and its stable branch is `2.9.x`. The former naming (`vYYYY.XX.mm` releases, `YYYY.XX.xx` branches) ends with the 2026.03.xx series. See [How to release](release.md#naming-conventions).
 - Dependency versions are managed in one place, the root `pom.xml`, for MapStore, GeoStore and the proxy alike. Where they used different versions of the same library, the newest is now used everywhere: `commons-io` 2.22.0, `commons-codec` 1.23.0, Log4j 2.26.1, `jackson-annotations` 2.22.
+- `commons-logging` is 1.3.5, the version Spring 7 requires (it was 1.2): it sends the logs of Spring and of the other libraries that use it to Log4j 2 directly.
 - Maven coordinates that changed:
 
 | Before | After |
