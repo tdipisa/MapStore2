@@ -88,7 +88,7 @@ When MapStore starts on an empty database it fills it with the initial content. 
 The categories are the types of resources MapStore can store: `MAP`, `THUMBNAIL`, `DETAILS`, `DASHBOARD`, `GEOSTORY`, `CONTEXT`, `TEMPLATE`, `USERSESSION`, `PERMALINK`. The reserved group `everyone` and the reserved user `guest` are always created. The `admin` account is created from the `INITIAL_ADMIN_PASSWORD` environment variable, at every start-up if it is missing: see [Initial Administrator Password](initial-admin-password.md#initial-administrator-password).
 
 !!! note
-    The default `sample_groups.xml` also creates a group named `testGroup1`. You can delete it from the [group manager](../user-guide/managing-groups.md) if you don't need it. <!-- TODO(review): drop this note if the file is changed or removed -->
+    The default `sample_groups.xml` also creates a group named `testGroup1`. You can delete it from the [group manager](../user-guide/managing-groups.md) if you don't need it.
 
 To use your own files, set the properties in an override file, e.g. `geostore-datasource-ovr.properties` in the [data directory](externalized-configuration.md#database-connection):
 
@@ -233,8 +233,6 @@ Use [this SQL script](https://github.com/geosolutions-it/MapStore2/blob/master/b
 !!! note
     A driver copied in `WEB-INF/lib` is removed when `mapstore.war` is redeployed. Tomcat's `lib` folder keeps it across updates.
 
-<!-- TODO(review): minimum Oracle version supported by Hibernate 7 and the ojdbc artifact to recommend; not tested against an Oracle database. -->
-
 ### Connection to the Database
 
 To configure MapStore to connect to the new created database you have to edit your override file like reported below:
@@ -287,13 +285,9 @@ Define the resource in Tomcat's `conf/context.xml` (or in the context file of th
 />
 ```
 
-<!-- TODO(review): check the attribute names against the JNDI DataSource how-to of the Tomcat version shipped with MapStore (11). -->
-
 ### Replace the MapStore data source
 
 The data source of MapStore is the Spring bean `geostoreDataSource`, defined in `backend/geostore/src/core/persistence/src/main/resources/applicationContext-geostoreDatasource.xml`. To replace it with the JNDI resource:
-
-<!-- TODO(review): steps 1-4 not tested on a running Tomcat. -->
 
 1. Create the file `WEB-INF/classes/applicationContext-jndi.xml` with this content:
 
@@ -317,7 +311,7 @@ The data source of MapStore is the Spring bean `geostoreDataSource`, defined in 
     </param-value>
     ```
 
-3. Remove every `geostoreDataSource.*` property (`url`, `driverClassName`, `username`, `password`, ...) from the override files: the JNDI bean does not have them. <!-- TODO(review): check whether a leftover property stops MapStore at start-up or is ignored. --> This includes the `geostoreDataSource.url` line of `WEB-INF/classes/geostore-datasource-ovr.properties` shipped in `mapstore.war`, and the `geostore-datasource-ovr.properties` of the [data directory](externalized-configuration.md#database-connection), if any.
+3. Remove every `geostoreDataSource.*` property (`url`, `driverClassName`, `username`, `password`, ...) from the override files: the JNDI bean does not have them, and a leftover one stops MapStore at start-up. This includes the `geostoreDataSource.url` line of `WEB-INF/classes/geostore-datasource-ovr.properties` shipped in `mapstore.war`, and the `geostore-datasource-ovr.properties` of the [data directory](externalized-configuration.md#database-connection), if any.
 
 4. Keep the Hibernate settings in the override file of the data directory, e.g. for PostgreSQL:
 

@@ -364,9 +364,6 @@ LDAP attributes can be copied to the attributes of the MapStore user when the us
 !!! warning
     Do not map the `UUID` attribute (for example to a random value): it is accepted as a non-expiring token by the [REST API](../../geostore-rest-api.md#user-attribute-token).
 
-<!-- TODO(review): check which attribute names (fullname/email) the MapStore UI displays, and that the userMapper
-     replaces (setAttribute) the attributes list of the new user. -->
-
 ### Case of user names
 
 By default, user names that differ only in case are different users. To handle them as the same user, set in `ldap.properties`:
@@ -383,7 +380,7 @@ The `ldap` profile checks the credentials against the MapStore database first, t
 
 To use LDAP only, remove `geoStoreUserServiceAuthenticationProvider` from the `authentication-manager` of `geostore-spring-security.xml`.
 
-At start-up, the `ldapInitializer` bean copies to the database the groups found in `ldap.groupBase` with `objectClass=group` (Active Directory groups), so that they can be used in permissions before their members log in. <!-- TODO(review): the filter (objectClass=group) is hard-coded in GeoStoreLdapAuthoritiesPopulator; OpenLDAP groupOfNames are not found. -->
+At start-up, the `ldapInitializer` bean copies to the database the groups found in `ldap.groupBase` with `objectClass=group` (Active Directory groups), so that they can be used in permissions before their members log in. The filter is fixed in the code: groups of other object classes, such as OpenLDAP's `groupOfNames`, are not copied at start-up.
 
 ### Active Directory
 
@@ -402,7 +399,3 @@ ldap.roleFilter=(member={0})
 ```
 
 Use an account that can only read the directory. To map more than one Active Directory group to the `ADMIN` role, use a `roleMapper` (see [Mapping roles and groups](#mapping-roles-and-groups)).
-
-<!-- TODO(review): the wiki used userDn "Administrator@domain..." (UPN form): both UPN and DN bind names work on AD,
-     but recommend a dedicated read-only account rather than Administrator. ldap.userDn/ldap.password come from
-     product/config/ldap/geostore-spring-security-ldap.xml lines 68-72. -->

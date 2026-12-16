@@ -166,8 +166,6 @@ authenticationTokenProcessingFilter.attributeName=UUID
 authenticationTokenProcessingFilter.cacheExpiration=30
 ```
 
-<!-- TODO(review): runtime test of the two properties above in mapstore-ovr.properties. -->
-
 !!! note
     `tokenHeader` and `tokenPrefix` apply to this filter only: [session tokens](#session-tokens) are read by the `sessionTokenProcessingFilter` bean, which has the same properties and keeps `Authorization: Bearer`. The MapStore client sends its session token as `Authorization: Bearer`, so leave these defaults unless the user attribute token is used only by other clients.
 
@@ -359,7 +357,7 @@ To make a resource public, grant read to the `everyone` group. To grant a group 
 - For the other users, including the anonymous `guest`, the access is the **union** of the rules that apply to the request: the rules of the user, those of any group of the user (`everyone` included) and those of an IP range that contains the address of the request. A user can read if at least one of them has `canRead`, and write if at least one has `canWrite`. Rules only grant access: an IP range cannot restrict what a user or group rule allows.
 - `canRead` and `canWrite` are independent: a rule with only `canWrite` does not give read access.
 - The user who creates a resource gets a rule with read and write. It is an ordinary rule: the `POST` on the permissions replaces it too.
-- In searches and lists, resources shared with a group of the user are returned only if they are `advertised`; they can still be read by id. <!-- TODO(review): check this for every search service. -->
+- In searches and lists, resources shared with a group of the user are returned only if they are `advertised`; they can still be read by id, or by category and name with `/misc`.
 
 For example, `jdoe` created `resource1`, `user1` is in `groupA`, `user2` in `groupB`, and `resource1` has these rules:
 
@@ -379,8 +377,6 @@ For example, `jdoe` created `resource1`, `user1` is in `groupA`, `user2` in `gro
 | any user or `guest` from `10.1.2.3` | yes | no |
 | any other user or `guest` | no | no |
 | an administrator | yes | yes |
-
-<!-- TODO(review): verify the rows "user1" (W only) and "user1 from 10.1.2.3" against a running instance. -->
 
 ### Tags
 

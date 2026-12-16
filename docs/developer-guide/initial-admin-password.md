@@ -107,8 +107,6 @@ The file lists the users with their clear-text password, which is encoded before
 
 The file is read only when the database contains no users, i.e. at the first start-up. The `admin` account is handled afterwards as described in [How the `admin` account is handled at start-up](#how-the-admin-account-is-handled-at-start-up): if the file defines an `admin` user, that account is kept as it is.
 
-<!-- TODO(review): group membership in the users file (<groups><group>...) not verified, so not documented. -->
-
 Entries that use a former default password are skipped and logged, so the file cannot re-introduce `admin`/`admin` or `user`/`user`.
 
 !!! warning

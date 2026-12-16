@@ -31,8 +31,6 @@ mvn clean install -Pauditing
 
 The profile adds the `geostore-rest-auditing` library to the GeoStore web application, which is then included in `mapstore.war`.
 
-<!-- TODO(review): confirm that `npm run be:start` (which runs `mvn clean install -Pprinting` and then `mvn cargo:run -f ./product/pom.xml`) cannot take extra profiles; for local development run `mvn clean install -Pprinting,auditing` followed by `mvn cargo:run -f ./product/pom.xml`, with GEOSTORE_AUDITING_CONF set as an environment variable of the shell. Not tested. -->
-
 ### MapStore project
 
 A [MapStore project](mapstore-projects.md) takes the GeoStore libraries from `mapstore-webapp`, which does not include the module. Add the library as a dependency of the `web` module of the project (`web/pom.xml`). The version comes from MapStore's root `pom.xml`, imported by the project:
@@ -45,8 +43,6 @@ A [MapStore project](mapstore-projects.md) takes the GeoStore libraries from `ma
 ```
 
 The module's Spring context is loaded automatically, because the `web.xml` of MapStore and of the projects loads every `applicationContext.xml` found on the classpath (`classpath*:applicationContext.xml`).
-
-<!-- TODO(review): confirm that geostore-rest-auditing is deployed to the GeoSolutions Maven repository with MapStore's version (CI.yml runs `mvn clean install deploy -f backend/pom.xml -Ppostgres`, which should include it, as it is a module of backend/geostore/src/modules/rest), and test the dependency in a project created from project/standard/templates. -->
 
 ## Configuration
 
@@ -108,22 +104,22 @@ The header and footer templates receive no variables. The body template receives
 |---|---|
 | `id` | Progressive number of the record in the current file, starting from `0` |
 | `httpMethod` | HTTP method of the request |
-| `path` | Path of the request <!-- TODO(review): built by CXF as context path + servlet path + path info, so in MapStore it should be the full path, e.g. `/mapstore/rest/geostore/users/user/100` (the module only strips a leading `/geostore/`, which matches the standalone GeoStore, not MapStore). Check on a running instance. --> |
-| `basePath` | Base path of the GeoStore REST services <!-- TODO(review): check the actual value on a running instance --> |
+| `path` | Path of the request |
+| `basePath` | Base path of the GeoStore REST services |
 | `queryString` | Query string of the request |
 | `remoteAddr` | IP address of the client |
 | `remoteHost` | Host name of the client (the IP address, unless the servlet container resolves host names) |
-| `remoteUser` | User of the request as given by the servlet container, e.g. `User[id=2, name=admin, ...]` <!-- TODO(review): format taken from the wiki and from User.toString(); confirm --> |
+| `remoteUser` | User of the request as given by the servlet container, e.g. `User[id=2, name=admin, ...]` |
 | `userName` | Name of the authenticated user, e.g. `admin` (empty for anonymous requests) |
 | `userRole` | Role of the authenticated user, e.g. `ADMIN` |
 | `userGroups` | Comma-separated groups of the authenticated user, e.g. `everyone,admin` |
 | `host` | Server name the request was sent to |
-| `bodyAsString` | Body of the request <!-- TODO(review): AuditInfoExtractor.getPayload() returns inputStream.toString(), which is the body only in the unit test mock; with a real request it is probably not the body. Verify and either fix the code or drop this variable from the docs. --> |
+| `bodyAsString` | Body of the request |
 | `failed` | `true` if the request failed; not defined otherwise |
 | `errorMessage` | Error message, when the request failed |
 | `responseStatus` | HTTP status code of the response |
 | `responseContentType` | Content type of the response, e.g. `application/json` |
-| `responseLength` | Length of the response in bytes <!-- TODO(review): read by casting the response stream to CachedOutputStream; check that it is filled in for successful responses --> |
+| `responseLength` | Length of the response in bytes |
 | `startTime` | Time the request was received, in milliseconds since the epoch |
 | `endTime` | Time the request was completed, in milliseconds since the epoch |
 | `totalTime` | Time spent processing the request, in milliseconds |

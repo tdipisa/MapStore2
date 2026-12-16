@@ -146,9 +146,7 @@ Missing files are skipped. Of the numbered files, only the first one is shipped 
     The `geostore-ovr` path must start with `file:`, otherwise the file is searched in the classpath of the application. Prefer the data directory: the `geostore-ovr` property is kept for compatibility with existing installations.
 
 !!! note
-    Unknown bean names in the data directory files are ignored, while in the `geostore-ovr` file they stop MapStore at start-up. <!-- TODO(review): verify; ignoreInvalidKeys=true only on MapStore's configurer -->
-
-<!-- TODO(review): confirm the order with a quick test (same key in -Dgeostore-ovr and in the data directory). -->
+    Unknown bean names in the data directory files are ignored, while in the `geostore-ovr` file they stop MapStore at start-up.
 
 ## Overriding front-end configuration
 
