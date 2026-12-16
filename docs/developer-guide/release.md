@@ -119,7 +119,7 @@ gitGraph TB:
     commit
     branch 2.11.x
     checkout 2.11.x
-    commit id: "3.2 initial commit"
+    commit id: "2.11 initial commit"
     checkout main
     commit id: "fix-3"
     checkout 2.11.x
