@@ -27,20 +27,22 @@
  */
 package it.geosolutions.geostore.services.rest.security;
 
-import org.apache.http.HttpResponse;
-import org.apache.http.HttpStatus;
-import org.apache.http.StatusLine;
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.config.RequestConfig;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.client.methods.HttpRequestBase;
-import org.apache.http.impl.client.HttpClientBuilder;
-import org.apache.http.util.EntityUtils;
+import org.apache.hc.client5.http.classic.HttpClient;
+import org.apache.hc.client5.http.classic.methods.HttpGet;
+import org.apache.hc.client5.http.config.ConnectionConfig;
+import org.apache.hc.client5.http.config.RequestConfig;
+import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
+import org.apache.hc.core5.http.HttpResponse;
+import org.apache.hc.core5.http.HttpStatus;
+import org.apache.hc.core5.http.io.entity.EntityUtils;
+import org.apache.hc.core5.util.Timeout;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.security.core.Authentication;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -69,7 +71,6 @@ public class WebServiceTokenAuthenticationFilter extends TokenAuthenticationFilt
     HttpClientBuilder clientBuilder = HttpClientBuilder.create();
     // optional external httpClient for web service connection (used mainly for tests)
     private HttpClient httpClient = null;
-    private RequestConfig connectionConfig;
 
     public WebServiceTokenAuthenticationFilter(String url) {
         super();
@@ -97,7 +98,21 @@ public class WebServiceTokenAuthenticationFilter extends TokenAuthenticationFilt
 
     private HttpClient getHttpClient() {
         if (httpClient == null) {
-            httpClient = clientBuilder.useSystemProperties().build();
+            // connect and read timeouts apply to the connections of the pool
+            ConnectionConfig connectionConfig =
+                    ConnectionConfig.custom()
+                            .setConnectTimeout(Timeout.ofSeconds(connectTimeout))
+                            .setSocketTimeout(Timeout.ofSeconds(readTimeout))
+                            .build();
+            httpClient =
+                    clientBuilder
+                            .useSystemProperties()
+                            .setConnectionManager(
+                                    PoolingHttpClientConnectionManagerBuilder.create()
+                                            .useSystemProperties()
+                                            .setDefaultConnectionConfig(connectionConfig)
+                                            .build())
+                            .build();
         }
         return httpClient;
     }
@@ -115,56 +130,54 @@ public class WebServiceTokenAuthenticationFilter extends TokenAuthenticationFilt
     protected Authentication checkToken(String token) {
         String webServiceUrl = url.replace("{token}", token);
         HttpClient client = getHttpClient();
-        connectionConfig =
+        RequestConfig requestConfig =
                 RequestConfig.custom()
-                        .setConnectionRequestTimeout(connectTimeout * 1000)
-                        .setSocketTimeout(readTimeout * 1000)
+                        .setConnectionRequestTimeout(Timeout.ofSeconds(connectTimeout))
+                        .setResponseTimeout(Timeout.ofSeconds(readTimeout))
                         .build();
-
-        HttpRequestBase method = null;
+        HttpGet method = new HttpGet(webServiceUrl);
+        method.setConfig(requestConfig);
         try {
             LOGGER.debug("Issuing request to webservice: " + url);
-            method = new HttpGet(webServiceUrl);
-            method.setConfig(connectionConfig);
-            HttpResponse httpResponse = client.execute(method);
-
-            if (getStatusCode(httpResponse) == HttpStatus.SC_OK) {
+            // the response handler reads the whole content and releases the connection
+            String response =
+                    client.execute(
+                            method,
+                            httpResponse ->
+                                    getStatusCode(httpResponse) == HttpStatus.SC_OK
+                                                    && httpResponse.getEntity() != null
+                                            ? EntityUtils.toString(
+                                                    httpResponse.getEntity(),
+                                                    StandardCharsets.UTF_8)
+                                            : null);
+            if (response != null) {
                 // get response content as a single string, without new lines
                 // so that is simpler to apply an extraction regular expression
-                String response =
-                        EntityUtils.toString(httpResponse.getEntity(), "UTF-8")
-                                .replace("\r", "")
-                                .replace("\n", "");
-                if (response != null) {
-                    if (searchUserRegex == null) {
-                        return createAuthenticationForUser(response, null, "");
-                    } else {
-                        Matcher matcher = searchUserRegex.matcher(response);
-                        if (matcher.find()) {
-                            return createAuthenticationForUser(matcher.group(1), null, response);
-                        } else {
-                            LOGGER.warn(
-                                    "Error in getting username from webservice response cannot find userName in response");
-                        }
-                    }
+                response = response.replace("\r", "").replace("\n", "");
+                if (searchUserRegex == null) {
+                    return createAuthenticationForUser(response, null, "");
                 } else {
-                    LOGGER.error("No response received from webservice: " + url);
+                    Matcher matcher = searchUserRegex.matcher(response);
+                    if (matcher.find()) {
+                        return createAuthenticationForUser(matcher.group(1), null, response);
+                    } else {
+                        LOGGER.warn(
+                                "Error in getting username from webservice response cannot find userName in response");
+                    }
                 }
+            } else {
+                // the service did not answer 200 with a content: the token is not valid
+                LOGGER.debug("Token not accepted by webservice: " + url);
             }
         } catch (IOException e) {
             LOGGER.error("Error reading data from webservice: " + url, e);
-        } finally {
-            if (method != null) {
-                method.releaseConnection();
-            }
         }
         return null;
     }
 
     public int getStatusCode(HttpResponse response) {
         if (response != null) {
-            StatusLine statusLine = response.getStatusLine();
-            return statusLine.getStatusCode();
+            return response.getCode();
         } else {
             return -1;
         }

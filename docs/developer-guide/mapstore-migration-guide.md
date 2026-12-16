@@ -32,6 +32,7 @@ GeoStore and the HTTP proxy, formerly in the [geostore](https://github.com/geoso
 - Dependency versions are managed in one place, the root `pom.xml`, for MapStore, GeoStore and the proxy alike. Where they used different versions of the same library, the newest is now used everywhere: `commons-io` 2.22.0, `commons-codec` 1.23.0, Log4j 2.26.1, `jackson-annotations` 2.22.
 - `commons-logging` is 1.3.5, the version Spring 7 requires (it was 1.2): it sends the logs of Spring and of the other libraries that use it to Log4j 2 directly.
 - SLF4J is 2.0.17 everywhere (MapStore and GeoStore used 1.7.25), with the `log4j-slf4j2-impl` binding instead of `log4j-slf4j-impl`. A project that declares an SLF4J 1 binding (`log4j-slf4j-impl`, `slf4j-log4j12`, `slf4j-reload4j`, Logback 1.2) must remove it or replace it with an SLF4J 2 one: SLF4J 2 ignores the SLF4J 1 bindings and would log nothing through them.
+- Apache HttpClient 4 (`httpclient`, `httpcore`) is no longer in the WAR: GeoStore's `WebServiceTokenAuthenticationFilter` now uses HttpClient 5, like the HTTP proxy and MapFish Print, and its `setHttpClient` takes an `org.apache.hc.client5.http.classic.HttpClient`. A project whose code uses HttpClient 4 must declare it in its own pom, with a version.
 - Maven coordinates that changed:
 
 | Before | After |
