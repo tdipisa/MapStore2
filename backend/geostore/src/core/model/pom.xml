@@ -68,8 +68,6 @@
 
 
 
-        <!-- CGLIB -->
-
         <!-- Apache Commons -->
         <dependency>
             <groupId>commons-beanutils</groupId>

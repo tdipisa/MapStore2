@@ -184,7 +184,6 @@
             </dependency>
 
             <!-- managed versions for standalone artifacts -->
-            <!-- JSON‑lib: drop the old Commons‑Lang/Beanutils/Logging/Ezmorph -->
 
             <dependency>
                 <groupId>junit</groupId>
@@ -644,9 +643,6 @@
                 <version>${jakarta.persistence-api.version}</version>
             </dependency>
             <!-- =========================================================== -->
-            <!--     CGLIB                                                   -->
-            <!-- =========================================================== -->
-            <!-- =========================================================== -->
             <!--     HTTP UTILS                                              -->
             <!-- =========================================================== -->
             <dependency>
@@ -700,9 +696,6 @@
                 <artifactId>postgresql</artifactId>
                 <version>${postgresql.version}</version>
             </dependency>
-            <!-- =========================================================== -->
-            <!-- JAI & ImageIO                                               -->
-            <!-- =========================================================== -->
             <!-- =========================================================== -->
             <!--     GEOTOOLS                                                -->
             <!-- =========================================================== -->
