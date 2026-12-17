@@ -128,6 +128,15 @@
         "label": "Escludi dalle richieste combinate",
         "tooltip": "Mantiene questo livello fuori dalle richieste WMS combinate, in modo che venga sempre richiesto singolarmente. Non ha effetto se le richieste combinate sono disabilitate per la mappa."
       },
+      "ncwmsTimeSeries": {
+        "label": "Serie temporale",
+        "tooltip": "Controlla se questo layer WMS può essere interrogato con ncWMS GetTimeSeries. Il rilevamento automatico verifica la funzionalità del server WMS una volta per i layer con dimensione temporale.",
+        "modes": {
+          "auto": "Rilevamento automatico",
+          "enabled": "Abilitato",
+          "disabled": "Disabilitato"
+        }
+      },
       "styleCustom": "Usa stile con nome \"{value}\"",
       "styleListLoadError": "Si è verificato un errore durante il caricamento della lista degli stili",
       "stylesRefreshList": "Aggiorna lista degli stili",
@@ -145,6 +154,10 @@
       "noIdentifyView": "Nessuna vista di identificazione configurata, verrà usato il formato configurato globalmente nelle impostazioni di mappa.",
       "disableIdentify": "Disabilita Identify",
       "addIdentifyView": "Aggiungi una nuova vista Identify",
+      "htmlFrame": "Mostra come pagina separata",
+      "htmlFrameTheme": "Applica il tema di MapStore",
+      "htmlFrameThemeHelp": "La pagina separata non riceve gli stili di MapStore. Abilita questa opzione se la pagina ne dipende, ad esempio per pulsanti, icone o tabelle che utilizzano le classi di MapStore, al fine di mantenere lo stesso aspetto e stile di MapStore.",
+      "htmlFrameHelp": "Mostra la pagina così come la invia il server, mantenendo stili e script. La pagina gira separata dalla mappa e non può interagire con essa.",
       "featureInfoFormatLbl": "Formato risposta interrogazioni su mappa",
       "featureInfoRequestOptions": {
         "title": "Opzioni di richiesta",
@@ -1123,7 +1136,7 @@
       "s_attributes": "Attributi",
       "s_sort": "Ordina per",
       "s_request_crs": "CRS della richiesta",
-      "s_request_crs_info": "Scegli il CRS utilizzato per richiedere la geometria dei risultati di ricerca. Il valore predefinito è EPSG:4326. Il CRS della mappa segue la proiezione attiva; se questa cambia, le ricerche che lo utilizzano vengono cancellate. Un CRS fisso non cambia con la proiezione della mappa. La lista include le proiezioni registrate in MapStore.",
+      "s_request_crs_info": "Scegli il CRS utilizzato per richiedere la geometria dei risultati di ricerca. Il valore predefinito è EPSG:4326. Il CRS della mappa segue la proiezione attiva e aggiorna la geometria selezionata quando cambia, mantenendo quella attuale se la richiesta fallisce. Un CRS fisso non cambia con la proiezione della mappa. La lista include le proiezioni registrate in MapStore.",
       "s_map_crs": "CRS della mappa",
       "s_max_features": "Numero massimo di risultati (Max features)",
       "s_max_zoom": "Livello di zoom massimo",
@@ -2169,6 +2182,7 @@
       },
       "noFeaturesAvailable": "Nessun risultato disponibile",
       "errorSaving": "C'è stato un errore durante il salvataggio",
+      "errorQuery": "Il servizio ha rifiutato la richiesta della tabella degli attributi",
       "errorProjFetch": "Errore durante il recupero della definizione della stringa proj dal sito spatialreference.org. Lo strumento di sincronizzazione non può applicare il filtro spaziale.",
       "notSupportedGeometryTitle": "Tipo di geometria non supportato",
       "notSupportedGeometry": "Il tipo di geometria del layer corrente non è supportato dall'editing ma è ancora possibile modificare gli attributi",
@@ -4043,6 +4057,10 @@
         "description": "Permette di viaggiare nel tempo con i dati con dimensione temporale",
         "title": "Timeline"
       },
+      "TimeSeries": {
+        "description": "Interroga serie temporali sui punti cliccati sulla mappa tramite GeoServer ncWMS GetTimeSeries e visualizza i risultati in un grafico Plotly con esportazione CSV/PNG",
+        "title": "Serie temporale"
+      },
       "Tutorial": {
         "description": "Aggiunge un tutorial per spiegare le varie funzionalità",
         "title": "Tutorial"
@@ -5189,6 +5207,33 @@
         "description": "Hai dati Isochrone esistenti. Chiudere il pannello cancellerà tutti i dati dell'esecuzione corrente. Sei sicuro di voler continuare?",
         "confirm": "Conferma",
         "cancel": "Annulla"
+      }
+    },
+    "wfsVersion": {
+      "label": "Versione WFS",
+      "detect": "Rileva dal servizio"
+    },
+    "timeSeries": {
+      "title": "Serie temporale",
+      "tooltip": "Estrai serie temporale",
+      "noSupportedLayers": "Nessun layer WMS attivo con dimensione temporale supporta GetTimeSeries",
+      "layerLabel": "Layer",
+      "clickHint": "Clicca sulla mappa per interrogare la serie temporale di \"{layerTitle}\".",
+      "allNodata": "Tutti gli istanti temporali in questa posizione hanno restituito nodata.",
+      "noDataInRange": "Nessuna osservazione restituita per l'intervallo temporale selezionato.",
+      "meta": {
+        "coordinates": "Coordinate",
+        "observations": "Osservazioni",
+        "timeParam": "Tempo",
+        "startTime": "Ora di inizio",
+        "endTime": "Ora di fine"
+      },
+      "download": "Scarica",
+      "downloadTooltip": "Scarica come CSV",
+      "errors": {
+        "noSupportedLayer": "Nessun layer WMS per serie temporale supportato selezionato.",
+        "missingTimeRange": "Il layer selezionato non espone un dominio temporale dalle Capabilities o dalla Timeline.",
+        "loadingError": "Errore durante l'interrogazione ncWMS GetTimeSeries."
       }
     }
   }

@@ -2,10 +2,10 @@
 
 try {
     if (process.argv.length !== 4 ) {
-        throw Error("\n\nWrong usage, use two parameters\nusage: npm run generate:changelog <oldReleaseNumber> <newReleaseNumber>\nexample: npm run generate:changelog 2022.01.00 2022.02.00\n");
+        throw Error("\n\nWrong usage, use two parameters\nusage: npm run generate:changelog <oldReleaseNumber> <newReleaseNumber>\nexample: npm run generate:changelog 2.10.0 2.11.0\n");
     }
-    const oldReleaseNumber = process.argv[2] || "2022.01.00";
-    const newReleaseNumber = process.argv[3] || "2022.02.00";
+    const oldReleaseNumber = process.argv[2] || "2.10.0";
+    const newReleaseNumber = process.argv[3] || "2.11.0";
     const currentDate = new Date();
     const today = `${currentDate.getFullYear()}-${currentDate.getMonth() + 1}-${currentDate.getDate()}`;
 

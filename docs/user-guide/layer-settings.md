@@ -47,6 +47,8 @@ In this page it is possible to:
 
 * Set the layer **Group**
 
+* Set the **WFS version** for a WFS layer or a WMS layer with a linked WFS service. Choose *WFS 2.0.0* or *WFS 1.1.0*; a layer saved before this option existed uses *WFS 1.1.0*. Use the button beside the selector to detect a supported version from the service. The setting is saved with the map and controls WFS requests; a WMS layer's WMS version is separate.
+
 * Configure the **Tooltip** that appears moving the cursor over the layer's item in TOC. In this case the user can decide that the *Title*, the *Description*, both or nothing will be displayed. Moreover you can set the *Placement* of the tooltip, choosing between *Top*, *Right* or *Bottom*:
 
 <img src="../img/layer-settings/tooltip_options.jpg" class="ms-docimage"  style="max-width:400px;"/>
@@ -98,6 +100,11 @@ In particular, the user is allowed to:
 When the *Use cache options* is enabled, more controls are enabled so that it is possible for the user to check if the current map settings match any GWC ***standard*** Gridset defined on the server side for the given WMS layer (**Check available tile grids information** <img src="../img/button/update_button.jpg" class="ms-docbutton"/>). At the same time, it is also possible to change the setting strategy (based on the WMTS service response) to strictly adapt layer settings on the client side to the ones matching any remote ***custom*** Gridset defined for the current map settings (**Use remote custom tile grids** <img src="../img/button/tile_grid.jpg" class="ms-docbutton"/> button).
 
 * Enable/disable the **Exclude from combined requests option**. If checked, the layer is always loaded with its own separate request, even when the [Combine WMS requests (coalesce)](mapstore-toolbars.md#side-toolbar) option is enabled in the map Settings, where adjacent WMS layers from the same service are combined into a single request.
+
+* Configure the **Time series** support mode for time-enabled WMS layers. This controls whether the WMS layer can be queried via GeoServer ncWMS `GetTimeSeries` in the [Time Series tool](time-series.md). The available options are:
+  * **Auto-detect** (default): dynamically checks whether the WMS server supports the ncWMS `GetTimeSeries` vendor operation by sending a probe request once for time-enabled layers.
+  * **Enabled**: forces ncWMS `GetTimeSeries` querying for this layer.
+  * **Disabled**: disables ncWMS `GetTimeSeries` querying for this layer.
 
 !!!note
 
@@ -598,7 +605,7 @@ The user can click on <img src="../img/button/add-new-identify-view.jpg" class="
 
 * Select a format: `TEXT`, `HTML`, `PROPERTIES`, `TEMPLATE`, or `EXTERNAL DATA`
 
-* Use the <img src="../img/button/edit_button.jpg" class="ms-docbutton"/> button to configure `PROPERTIES`, `TEMPLATE`, and `EXTERNAL DATA` views
+* Use the <img src="../img/button/edit_button.jpg" class="ms-docbutton"/> button to configure `PROPERTIES`, `TEMPLATE`, and `EXTERNAL DATA` views, and `HTML` views (see [Show HTML as a separate page](layer-settings.md#show-html-as-a-separate-page))
 
 * Remove a view thought the <img src="../img/button/remove-button.jpg" class="ms-docbutton"/> button
 
@@ -620,6 +627,16 @@ The `HTML` format displays the HTML content returned by the server. The image be
 
 !!! note
     Feature Info settings are available for `WMS` and `WFS` layers. The `TEXT` format is available only for `WMS` layers. For `WFS` layers, the `HTML` format requires GeoServer with the [`wfs-freemarker`](https://docs.geoserver.org/main/en/user/community/wfs-freemarker/index.html) extension installed.
+
+#### Show HTML as a separate page
+
+By default, MapStore cleans the HTML returned by the server before showing it: scripts, buttons and stylesheets loaded from other files are removed. The <img src="../img/button/edit_button.jpg" class="ms-docbutton"/> button of an `HTML` view shows the **Show as a separate page** option.
+
+With this option selected, the Identify Tool shows the page as the server sends it, keeping its styles and scripts. The page runs separately from the map and cannot interact with it. Links and windows opened by the page open in a new browser tab.
+
+Enable this option only for trusted services, as the server controls the page content.
+
+Select **Apply MapStore theme** to load the current MapStore theme in the separate page. This can style template elements that use MapStore classes. Template styles may override the theme.
 
 ### Properties format
 

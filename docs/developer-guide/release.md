@@ -9,19 +9,23 @@ Here below some details about changelog generation and naming conventions.
 
 ## Naming conventions
 
+A release is named after the version of its Maven modules and `package.json`, `MAJOR.MINOR.PATCH`. All the modules, GeoStore and the HTTP proxy included, share this version.
+
 ### release and tag
 
-- **vYYYY.XX.mm** name of the release and tag. (e.g. `v2022.01.01`)
-- **YYYY** is the year,
-- **XX** is the incremental number of the release for the current year (starting from 01)
-- **mm** is an incremental value (starting from 00) to increment for minor releases
+- **vMAJOR.MINOR.PATCH** name of the release and tag (e.g. `v2.10.0`)
+- **MINOR** increases with every major release, the one that creates a new stable branch from `master` (e.g. `2.9.0`, `2.10.0`, `2.11.0`); the **Cut Release Branch** workflow increments it on `master`
+- **PATCH** increases with every minor release, the fix releases of a stable branch (e.g. `2.10.1`, `2.10.2`)
+- **MAJOR** changes only by an explicit decision, for exceptional changes (e.g. `3.0.0`): set it by hand on `master` before cutting the branch
+
+Between two releases the modules have the next version with `-SNAPSHOT` (e.g. `2.11.0-SNAPSHOT` on `master`, `2.10.2-SNAPSHOT` on the `2.10.x` branch).
 
 ### stable branch
 
-- **YYYY.XX.xx** name of stable branch (e.g. `2022.01.xx` )
-- **YYYY** is the year
-- **XX** is the incremental number of the release for the current year (starting from 01)
-- **xx** is the fixed text `xx`
+- **MAJOR.MINOR.x** name of stable branch (e.g. `2.10.x`), where `x` is the fixed text `x`
+
+!!! note
+    Up to the 2026.03.xx series, releases were named `vYYYY.XX.mm` (year, number of the release in the year, minor release, e.g. `v2026.03.01`) and stable branches `YYYY.XX.xx` (e.g. `2026.03.xx`). The first release named after the version is `2.9.0`: it starts above the 2.x versions GeoStore published on its own (up to `2.8`), so that GeoStore's Maven artifacts keep a growing version. The 2.x series goes on with `2.10.0`, `2.11.0` and so on, until the major is raised to `3.0.0`.
 
 ## Release procedure details
 
@@ -49,7 +53,7 @@ flowchart TD
     create branch
     PR to master with packages versions update
     | Update[[GH Action: Update dependencies versions]] -->|
-        fix package versions for geostore, http-proxy, print lib
+        fix the version of the print lib
         excluding snapshots
     | Fixes
     Fixes[Fixes...] --> Tests[Tests...]
@@ -87,37 +91,38 @@ The procedure produces the following git graph structure:
 ```mermaid
 gitGraph TB:
     commit
-    branch 2023.01.xx
-    checkout 2023.01.xx
-    commit id: "2023.01 initial commit"
+    branch 2.10.x
+    checkout 2.10.x
+    commit id: "2.10 initial commit"
     checkout main
+    commit id: "bump-2.11.0-SNAPSHOT"
     commit id: "feature-1"
     commit id: "fix-1"
-    checkout 2023.01.xx
+    checkout 2.10.x
     cherry-pick id:"fix-1"
     commit id: "fix-versions-1+changelog"
-    commit id: "2023.01.00-release" tag: "v2023.02.00"
-    commit id: "restore-snaphots-1"
+    commit id: "2.10.0-release" tag: "v2.10.0"
+    commit id: "restore-snaphots-2.10.1-SNAPSHOT"
     checkout main
-    commit id: "Changelog for version v2023.01.00"
+    commit id: "Changelog for version v2.10.0"
     commit id: "fix-2"
     commit id: "feature-2"
     commit id: "feature-3"
-    checkout 2023.01.xx
+    checkout 2.10.x
     cherry-pick id:"fix-2"
     commit id: "fix-versions-2+changelog"
-    commit id: "2023.01.01-release" tag: "v2023.02.01"
-    commit id: "restore-snaphots-2"
+    commit id: "2.10.1-release" tag: "v2.10.1"
+    commit id: "restore-snaphots-2.10.2-SNAPSHOT"
     checkout main
-    commit id: "Changelog for version v2023.02.01"
+    commit id: "Changelog for version v2.10.1"
     commit
     commit
-    branch 2023.02.xx
-    checkout 2023.02.xx
-    commit id: "2023.02 initial commit"
+    branch 2.11.x
+    checkout 2.11.x
+    commit id: "2.11 initial commit"
     checkout main
     commit id: "fix-3"
-    checkout 2023.02.xx
+    checkout 2.11.x
     cherry-pick id:"fix-3"
 ```
 
@@ -129,7 +134,7 @@ The changelog generation is now automated. Anyway it is possible to generate the
 npm run generate:changelog <oldReleaseNumber>  <newReleaseNumber>
 
 # usage
-# e.g. npm run generate:changelog 2022.01.00 2022.02.00
+# e.g. npm run generate:changelog 2.10.0 2.11.0
 ```
 
 This produces some text that can be used to update the changelog file.
