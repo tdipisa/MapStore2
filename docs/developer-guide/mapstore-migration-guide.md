@@ -85,7 +85,7 @@ A project no longer overlays `geostore-webapp` and `http_proxy`. It overlays `ma
 -        <print-lib.version>2.5.3</print-lib.version>
 ```
 
-Keep `tomcat.port`, `tomcat.version`, `backend.debug.args`, `cargo.version`, `maven-resources-plugin.version` and `maven-war-plugin.version`: they configure the build of the project.
+Keep `tomcat.port`, `tomcat.version`, `backend.debug.args`, `cargo.version`, `maven-resources-plugin.version` and `maven-war-plugin.version`: they configure the build of the project. MapStore now builds with `maven-resources-plugin` 3.3.1 and `maven-war-plugin` 3.5.1: set the two properties to these versions to build the project with the same plugins.
 
 **1.3** Replace the content of `<dependencyManagement>` with the import of MapStore's root `pom.xml`:
 
