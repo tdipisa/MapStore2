@@ -101,9 +101,11 @@ nav:
       - Itinerary Tool: 'user-guide/itinerary.md'
       - Isochrone Tool: 'user-guide/isochrone.md'
       - Floating Dynamic Legend: 'user-guide/floating-dynamic-legend.md'
+      - Layer Selection: 'user-guide/layer-selection.md'
       - Navigation Toolbar: 'user-guide/navigation-toolbar.md'
       - Background Selector: 'user-guide/background.md'
       - Timeline: 'user-guide/timeline.md'
+      - Time Series: 'user-guide/time-series.md'
       - Footer: 'user-guide/footer.md'
     - Exploring Contexts:
       - Overview: 'user-guide/exploring-contexts.md'
@@ -172,6 +174,7 @@ nav:
       - Map Configuration: 'developer-guide/maps-configuration.md'
       - Externalize Configuration: 'developer-guide/externalized-configuration.md'
       - Proxy Configuration: 'developer-guide/proxy-configuration.md'
+      - GeoStore Auditing: 'developer-guide/geostore-auditing.md'
       - Configuration of Application Context Manager: 'developer-guide/context-editor-config.md'
       - Filters: 'developer-guide/LayerFilter.md'
       - Styles: 'developer-guide/vector-style.md'
@@ -192,6 +195,7 @@ nav:
       - Advanced Project Customization: 'developer-guide/advanced-project-customization.md'
     - Communicating with MapStore:
       - API usage: 'developer-guide/API-usage.md'
+      - GeoStore REST API: 'developer-guide/geostore-rest-api.md'
       - MapViewer query parameters: 'developer-guide/map-query-parameters.md'
 plugins:
   - search
