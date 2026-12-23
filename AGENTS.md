@@ -22,12 +22,24 @@ The rules come from the [AI policy](docs/developer-guide/ai-policy.md), which ta
 - When you add or change a message, update the translation files of all the mandatory languages.
 - Update the documentation in `docs/` when the behaviour or the configuration changes, and the [migration guide](docs/developer-guide/mapstore-migration-guide.md) when the change is a breaking one.
 
-Run these checks and report their real result to the person, failures included:
+Run the checks that the CI runs and report their real result to the person, failures included.
+
+For changes to the front end (`web/client`), the documentation or the translations:
 
 - `npm run lint`: ESLint, Markdown and JSON checks
 - `npm test`: unit tests
 - `npm run i18n`: missing translations
 - `npm run jsdoc:build`: JSDoc documentation
+
+For changes to the back end (`java`, `product`, the `pom.xml` files):
+
+- `mvn verify -Pprintingbundle`: build and tests of the Java modules, printing included
+
+For changes that affect the final package, such as dependencies, the build configuration or the content of the WAR:
+
+- `npm run fe:build` and then `mvn verify`: complete build of `product/target/mapstore.war`
+
+The `build.sh` script runs the complete build, front-end checks included.
 
 ## Commit and pull request format
 
