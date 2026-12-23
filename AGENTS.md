@@ -8,6 +8,7 @@ The rules come from the [AI policy](docs/developer-guide/ai-policy.md), which ta
 - You work on behalf of a person, who is the author of the contribution and is responsible for it. Do not open issues or pull requests, and do not post comments or reviews, unless that person has approved each of them.
 - Do not write an issue, a pull request description or a reply to a review for the person to post as it is: prepare a draft and ask them to review it.
 - Tell the person to disclose in the pull request description which AI tools were used and for what.
+- Use the pull request template, but do not tick its checkboxes on your own: ask the person to confirm each item, and tick only the ones they confirmed.
 - Do not report a bug or a vulnerability that has not been reproduced. Vulnerabilities are never reported in public issues or pull requests: point the person to [SECURITY.md](SECURITY.md).
 - Do not reproduce third-party code or text, unless its license is compatible with the license of MapStore and its origin is stated.
 - Do not send credentials, personal data or confidential data to external services.
