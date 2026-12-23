@@ -46,7 +46,7 @@ Disclosure helps reviewers decide where to look more carefully. It does not lowe
 ## Agents and automation
 
 - A person must review and approve everything an AI tool submits to the project spaces on their behalf: pull requests, commits, issues, comments and reviews.
-- Agents that open issues or pull requests, or post comments or reviews, without a person approving each of them are not allowed.
+- Agents that open issues or pull requests, or post comments or reviews, without a person approving each of them are not allowed. The only exception is for bots approved by the maintainers, such as Dependabot and the backport workflow.
 - A pull request prepared with a coding agent must have a named person who started the task, reviewed the result and follows the review. That person is the author for the purposes of this policy.
 - AI tools can help you review a pull request, but the review you post must be your own. Only people approve and merge pull requests.
 - Bots and automation accounts acting on the repository must be approved by the maintainers.
