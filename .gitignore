@@ -43,7 +43,6 @@ GEMINI.md
 .codeium/
 .tabnine/
 .supermaven/
-AGENTS.md
 .copilot/
 .github/copilot-instructions.md
 mapstore.war

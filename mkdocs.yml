@@ -158,6 +158,7 @@ nav:
     - Guidelines:
       - Code Conventions: 'developer-guide/code-conventions.md'
       - Documentation: 'developer-guide/documentation-guidelines.md'
+      - AI Policy: 'developer-guide/ai-policy.md'
       - Migration: 'developer-guide/mapstore-migration-guide.md'
       - Release: 'developer-guide/release.md'
     - How to:

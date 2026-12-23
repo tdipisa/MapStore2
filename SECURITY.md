@@ -46,6 +46,10 @@ Please include as much of the following information as possible:
 
 Please do not test against third-party systems or production deployments unless you have explicit authorization.
 
+### Reports produced with AI tools
+
+AI tools may be used to find and describe a vulnerability, but the reporter must verify that the issue is real and reproducible before submitting it. If a working reproduction against a supported version is missing or incomplete, maintainers ask for it. Reports that turn out to be invented, or that still cannot be verified after that, are closed without further analysis. See the [AI policy](https://docs.mapstore.geosolutionsgroup.com/en/latest/developer-guide/ai-policy/#security-reports).
+
 ## Coordinated vulnerability disclosure
 
 MapStore follows a coordinated vulnerability disclosure process.

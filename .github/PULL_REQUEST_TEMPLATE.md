@@ -5,6 +5,7 @@
 - [ ] The commit message follows our guidelines: https://github.com/geosolutions-it/MapStore2/blob/master/CONTRIBUTING.md
 - [ ] Tests for the changes have been added (for bug fixes / features)
 - [ ] Docs have been added / updated (for bug fixes / features)
+- [ ] I have read and applied the [AI policy](https://docs.mapstore.geosolutionsgroup.com/en/latest/developer-guide/ai-policy/), and the AI tools used, if any, are disclosed in the description
 
 
 **What kind of change does this PR introduce?** (check one with "x", remove the others)

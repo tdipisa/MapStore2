@@ -19,6 +19,7 @@ assignees: ''
 - [ ] The commit message follows our guidelines: https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore
 - [ ] Tests for the changes have been added
 - [ ] Docs have been added / updated
+- [ ] I have read and applied the [AI policy](https://docs.mapstore.geosolutionsgroup.com/en/latest/developer-guide/ai-policy/), and the AI tools used, if any, are disclosed in the description
 
 ## Issue
 <!-- You can also link to an existing issue here -->
