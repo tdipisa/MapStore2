@@ -80,7 +80,7 @@ Security reports follow the [security policy](https://github.com/geosolutions-it
 
 - AI tools may help to find and describe a vulnerability, but you must verify that it is real and reproducible before reporting it.
 - A report must include a working reproduction against a supported version of MapStore. A plausible description is not enough.
-- Reports that turn out to be invented or that cannot be verified are closed without further analysis.
+- If the reproduction is missing or incomplete, maintainers ask for it. Reports that turn out to be invented, or that still cannot be verified after that, are closed without further analysis.
 
 ## Violations
 
