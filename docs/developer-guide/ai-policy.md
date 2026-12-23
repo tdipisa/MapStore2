@@ -51,6 +51,8 @@ Disclosure helps reviewers decide where to look more carefully. It does not lowe
 - AI tools can help you review a pull request, but the review you post must be your own. Only people approve and merge pull requests.
 - Bots and automation accounts acting on the repository must be approved by the maintainers.
 
+The rules that concern coding agents are repeated in the [AGENTS.md](https://github.com/geosolutions-it/MapStore2/blob/master/AGENTS.md) file in the root of the repository, which most of these tools read before working on the code.
+
 ## Copyright and licensing
 
 MapStore is released under the Simplified BSD License and contributors sign a [Contributor License Agreement](https://github.com/geosolutions-it/MapStore2/wiki/Contributing-to-MapStore#contributor-license-agreement). Using an AI tool does not change what you declare with it.
