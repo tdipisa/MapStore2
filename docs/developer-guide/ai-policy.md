@@ -59,7 +59,7 @@ MapStore is released under the Simplified BSD License and contributors sign a [C
 
 - Make sure you have the right to contribute what you submit under the project license. This includes checking that the terms of the tool you use do not restrict the use of its output.
 - Do not submit output that reproduces third-party code or text, unless its license is compatible with the MapStore license and its origin is stated.
-- Do not give AI tools material you are not allowed to share: credentials, personal data, confidential data of customers or private security reports.
+- Do not give AI tools material you are not allowed to share: credentials, personal data, confidential data of customers or private security reports. The only exception is for maintainers, who may analyse private security reports with AI tools approved for vulnerability handling.
 
 ## Translations
 
